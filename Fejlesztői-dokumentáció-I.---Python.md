@@ -1,0 +1,1 @@
+Ide mehet a Python fejlesztői dokumentáció!
