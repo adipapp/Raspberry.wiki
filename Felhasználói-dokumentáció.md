@@ -30,11 +30,17 @@ A feljebb leírt csomagok telepítése pip3 könyvtárból.
 pl.: sudo pip3 install XlsxWriter
 ###
 ## A Raspberry Pi előkészítése:
-* Raspberry Configuration-ben
-* Interfaces enable állásba:ide adott portok
+* Raspberry Pi Configuration-ben szükséges beállítások Interfacese lapon
+###
+### A alábbiakat enable állásba állítani:
+* SPI
+* I2C
+* Serial
+* 1-Wire
+* Remote GPIO
 ###
 ## A program indítása:
 * böngésző(Chromium): címsávjába raspberry.local beírása, majd enter
-
+* asztalra létrehozható opcionálisan egy ikon mely automatikusan a fenti hivatkozást indítja el a böngészőben
 
 
