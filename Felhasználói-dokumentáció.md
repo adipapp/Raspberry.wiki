@@ -42,5 +42,21 @@ pl.: sudo pip3 install XlsxWriter
 ## A program indítása:
 * böngésző(Chromium): címsávjába raspberry.local beírása, majd enter
 * asztalra létrehozható opcionálisan egy ikon mely automatikusan a fenti hivatkozást indítja el a böngészőben
+###
+## Program használata
+### Kezdő képernyő:
+* indítás a málnára való kattintással
+### Fő felület:
+* A mérési jegyzőkönyv címének megadása, melyből automatikusan generálódik az adott fájl neve.
+* Az szükséges szenzor kiválasztása listából
+* A használt szenzor képe, illetve a bekötési rajza automatikusan megjelenik.
+* A mérési paraméterek megadása (frekvencia, mérési időtartam)
+* A mérés megkezdése START feliratú gombra kattintással
+* Az időzítő lejárta után láthatóvá vállnak a mérési eredmények, illetve további opciók (vágólapra másolás, megnyitás GeoGebrával, E-mail küldése)
+* A mérés sikertelenségéről hibaüzenet érkezik. Lehetséges okai: szenzor nem megfelelő bekötése, kontakthiba, nincsen megfelelő csomag feltelepítve
+* Geogebra használata
+* E-mail-ben való elküldés opcióját választva egy párbeszédpanel ugrik fel, itt szükséges az e-mail cím megadása igény esetén. A küldés sikerességéről visszaigazoló üzenetet kapunk.
+* Új mérés megkezdéséhez a kezdőoldalra való visszatérés és frissítés után lesz lehetőségünk.
+
 
 
