@@ -134,23 +134,45 @@ Az .xlsx fájl pedig emailben elküldhető, így a felhasználó a mérési adat
 
 ### Apache, mint webszerver
 
-Apache beállítása
+A Raspberry-n egy Apache web szerver felel a webes kezelőfelület oldalának hosztolásáért. Ehhez a fent említett szükséges csomagok feltelepítése után egy `VirtualHost` került létrehozásra a szerveren. A szerver maga az összes IP címén fogadja a 80-as TCP porton a HTTP kéréseket, elsősorban a `raspberry.local` URL-en, de a `*.raspberry.* Alias` is felvételre került, így tetszőleges TLD-vel, illetve aldomain-nel küldött kérést is ki tud szolgálni.
+
+Alapvetően a HTTP kérések a localhost-ról fognak a szoftver használata során beérkezni, ezért is döntöttünk elsődlegesen ennek a lokális URL-nek a használata mellett. Emiatt a `/etc/hosts` fájlban felvételre került a `raspberry.local` mint domain-név, így az OS a `localhost` IP címére fogja a fenti domain-t feloldani. 
+
+De természetesen a lehetőség adott a helyi hálózat más gépéről, vagy akár távoli alhálózatból is a szerverhez való csatlakozásra így a mérések vezérlésére. Ehhez természetesen megfelelő DNS rekordok felvétele szükséges egy kliens számára elérhető DNS szerveren, illetve esetlegesen publikus IP cím megléte.
+
+A VirtualHost konfigurációs szintén természetes a DocumentRoot megfelelően beállításra került, továbbá hozzáférést biztosítottunk az Apache számára ehhez a könyvtárhoz a Directory direktíva segítségével, ennek konfigurációs részlete látható az alábbi ábrán, amely a /etc/apache2/sites-available/raspberry.conf fájlban található:
+
+`<Directory "/var/www/raspberrypiszenzor/web">`
+
+ 	  Allow from all
+ 	  Require all granted
+ 	  FallbackResource "/error_page.html"
+ 	  AllowOverride All
+`</Directory>`
+
+Látható, hogy az alapvető használati jogosultságok megadása mellett engedélyezve lett az `AllowOverride` direktíva, amely lehetővé teszi hogy `.htaccess` fájlokkal a globálisabb VirtualHost szintű beállításokat a szűkebb, könyvárszintű beállítások felülírhassák. Így minden .htacces fájlban könyvtáranként beállítható a `DirectoryIndex` direktívával hogy ha az adott könyvtárra érkezik kérés a szerverhez, akkor a default beállítások szerinti `index.html` és `index.php` fájlok helyett mely fájlokat használja mint indexlap. Így a HTTP kérések esetén nem szükséges definiálni fájl szintig az URL-t, elég a tartalmazó könyvtár szintjéig megadni, a megfelelő fájl betöltését pedig .htaccess fájl elvégzi. Így elrejthető az oldalak konkrét fájlneve, de akár jelszavas autentikáció vagy más biztonsági mechanizmusok is alkalmazhatóak a .htaccess fájlokkal.
+
+Emellett a `FallbackResource` direktívával egy saját default error lap is beállításra kerül, amelyről már esett szó(de akár ez is könyvtárszinten más és más lehet .htaccess használatával) így valamely fájl hiba vagy elérhetetlenség esetén a felhasználó nem ijesztő böngésző hibaüzenetet, hanem egy barátságos hibajelző weboldalt lát.
+
+Végül megjegyzendő, hogy mivel az Apache működése és a kérések kiszolgálása során a PHP szkriptek részére hozzáférést szeretnénk biztosítani a szerver parancssorához, így az Apache user-nek - amely user jogosultságaival tudunk Apache-on keresztül hozzáférni a szerveren bármihez alapértelmezés szerint - sudo jogosultságot kell adnunk, jelszókérés mellőzésével. Ezt a `/etc/sudoers` fájlban az alábbi sor hozzáadásával tudjuk megtenni:
+
+`www-data        All=(ALL) NOPASSWD:ALL`
 
 ### Postfix, mint parancssoros email kliens
 
-Postfix beállítása
+Az mérési jegyzőkönyv elküldésére, mint parancssoros SMTP kliens a Postfix-re esett választásunk, amelyen a későbbiekben akár saját email szervert is beállíthatunk.
 
+Az csomagok telepítése után a `/etc/postfix/main.cf` fájlban a külső email kiszolgáló domain-je(esetünkben `smtp.gmail.com`) és portszáma(esetünkben a `TCP 587`) megadása után, szükséges a fiókunkhoz való jogosultságok beállítása. Ezt a `libsasl2-modules` csomag jogosultság kezelőjével érjük el, mivel biztonsági okokból TLS hitelesítést használunk. Ehhez szükséges a username password párost és náhány alapadatot tartalmazó `/etc/postfix/sasl_passwd` és `/etc/postfix/sasl_passwd.db` fájlok létrehozása és a `/etc/postfix/main.cf` fájl végéhez az alábbi direktívák hozzáfűzése:
 
-TODOs:
+`smtp_sasl_auth_enable = yes`
 
-+feladat leírása
+`smtp_sasl_security_options = noanonymous`
 
-+környezet, szükséges csomagok
+`smtp_sasl_password_maps = hash:/etc/postfix/sasl_passwd`
 
-+architektúra összefoglalóan
+`smtp_use_tls = yes`
 
-+kódról általánosságban
+`smtp_tls_CAfile = /etc/ssl/certs/ca-certificates.crt`
 
-+adatok tárolása
+Az emailek küldését pedig a sendemail csomag, `sendemail` parancsának megfelelő kapcsolói és paraméterezése segítségével végezzük.
 
--szerver funkciók leírása: Apache, Postfix
