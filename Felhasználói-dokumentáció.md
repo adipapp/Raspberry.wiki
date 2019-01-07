@@ -46,16 +46,24 @@ pl.: sudo pip3 install XlsxWriter
 ## Program használata
 ### Kezdő képernyő:
 * indítás a málnára való kattintással
+![kezdo_kep](https://raw.githubusercontent.com/adipapp/Raspberry/master/wiki_img/2019-01-07-152351_1824x984_scrot.png)
 ### Fő felület:
 * A mérési jegyzőkönyv címének megadása, melyből automatikusan generálódik az adott fájl neve.
+![main](https://raw.githubusercontent.com/adipapp/Raspberry/master/wiki_img/2019-01-07-152517_1824x984_scrot.png)
 * Az szükséges szenzor kiválasztása listából
+![sensor_select](https://raw.githubusercontent.com/adipapp/Raspberry/master/wiki_img/2019-01-07-152921_1824x984_scrot.png)
 * A használt szenzor képe, illetve a bekötési rajza automatikusan megjelenik.
+![img,draw](https://raw.githubusercontent.com/adipapp/Raspberry/master/wiki_img/2019-01-07-153034_1824x984_scrot.png)
 * A mérési paraméterek megadása (frekvencia, mérési időtartam)
+![parameters](https://raw.githubusercontent.com/adipapp/Raspberry/master/wiki_img/2019-01-07-163850_1824x984_scrot.png)
 * A mérés megkezdése START feliratú gombra kattintással
 * Az időzítő lejárta után láthatóvá vállnak a mérési eredmények, illetve további opciók (vágólapra másolás, megnyitás GeoGebrával, E-mail küldése)
+![final](https://raw.githubusercontent.com/adipapp/Raspberry/master/wiki_img/2019-01-07-170651_1824x984_scrot.png)
 * A mérés sikertelenségéről hibaüzenet érkezik. Lehetséges okai: szenzor nem megfelelő bekötése, kontakthiba, nincsen megfelelő csomag feltelepítve
 * Geogebra használata
+![ggb](https://raw.githubusercontent.com/adipapp/Raspberry/master/wiki_img/2019-01-07-170859_1824x984_scrot.png)
 * E-mail-ben való elküldés opcióját választva egy párbeszédpanel ugrik fel, itt szükséges az e-mail cím megadása igény esetén. A küldés sikerességéről visszaigazoló üzenetet kapunk.
+![email](https://raw.githubusercontent.com/adipapp/Raspberry/master/wiki_img/2019-01-07-171314_1824x984_scrot.png)
 * Új mérés megkezdéséhez a kezdőoldalra való visszatérés és frissítés után lesz lehetőségünk.
 
 
