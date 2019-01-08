@@ -39,8 +39,8 @@ A Raspberry-vel mint szerverrel szemben támasztott követelmények:
 # Környezet, szükséges csomagok, programok
 ### Működési/tesztelési környezet:
 * HW: Raspberry PI B3+
-* OS: Raspbian Stretch x.xx
-* Browser: Chromium xx.xx
+* OS: Raspbian Stretch 4.14
+* Browser: Chromium 1.0.154.65
 
 ### Fejlesztői környezet:
 * OS: Windows 10 Home
@@ -62,9 +62,9 @@ _Az összes kód és egyéb fájl 100%-ban platformfüggetlen._
 
 # Architektúra
 
-![Architekturális felépítés](https://raw.githubusercontent.com/adipapp/Raspberry/master/raspberry-architechture.PNG)
+![Architekturális felépítés](https://raw.githubusercontent.com/adipapp/Raspberry/master/wiki_img/raspberry-architechture.PNG)
 
-A fenti ábrán projektünk architektúrájának szemléltetése látható. A kliens oldalon a **HTML, CSS** és pure **JavaScript** alkotta webes interfész fut a böngészőben, amelyet a Respberry-n egy **Apache** webszerver hosztol.
+A fenti ábrán projektünk architektúrájának szemléltetése látható. A kliens oldalon a **HTML, CSS** és pure **JavaScript** alkotta webes interfész fut a böngészőben, amelyet a Raspberry-n egy **Apache** webszerver hosztol.
 
 Amennyiben a felhasználó interakciót kezdeményez a szerverrel, például mérést indít, a kliens(egész pontosan a JavaScript) egy HTTP kérést küld az Apache szervernek az **AJAX** technológiának megfelelően.
 
