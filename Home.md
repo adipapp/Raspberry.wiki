@@ -2,7 +2,6 @@
 
 Az jobb oldali listából kiválaszthatja hogy melyik dokumentációt kívánja elolvasni.
 
-_A dokumentációs oldalak szerkesztés és folyamatos módosítás alatt állnak!_
 
 ***
 
