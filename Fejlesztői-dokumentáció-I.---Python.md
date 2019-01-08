@@ -17,10 +17,10 @@ A szenzorok által küldött adatok kezeléséért, feldolgozásáért felelős 
 
 ### Működési/tesztelési környezet:
 * HW: Raspberry PI B3+
-* OS: Raspbian Stretch x.xx
-* Browser: Chromium xx.xx
+* OS: Raspbian Stretch 4.14
+* Browser: Chromium 1.0.154.65
 ### Fejlesztői környezet:
-* OS: Raspbian Stretch x.xx
+* OS: Raspbian Stretch 4.14
 * IDE: Thonny 3.0.8
 ### A szükséges csomagok:
 * XlsxWriter
